@@ -44,7 +44,8 @@ export function PATCH(req: NextRequest, ctx: RouteContext<"/api/problems/[id]">)
     // Reference solutions are looked up by link and title, so either change means looking again on the next run.
     if (urlChanged || (input.title !== undefined && input.title !== existing.title)) set.references = [];
     // The test cases and signature come from the statement and the linked page: build them again.
-    if (urlChanged || statementChanged) update.$unset.harness = "";
+    // So do the hint guide's approaches.
+    if (urlChanged || statementChanged) Object.assign(update.$unset, { harness: "", hint: "" });
     if (!Object.keys(update.$unset).length) delete update.$unset;
     const updated = await Problem.findOneAndUpdate(
       { _id: existing._id, userId: session.userId },

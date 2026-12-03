@@ -54,6 +54,7 @@ import { SolutionButton } from "@/components/solution/SolutionButton";
 import { ChangeModelLink } from "@/components/workspace/ChangeModelLink";
 import { ChatDock, chatOnSide, splitSizes, useChatDock } from "@/components/workspace/ChatDock";
 import { DeleteAttemptButton } from "@/components/workspace/DeleteAttemptButton";
+import { HintButton } from "@/components/workspace/HintButton";
 import { CodeEditor } from "@/components/workspace/CodeEditor";
 import { MAX_IMAGES, useNotebookUpload, type UploadedImage } from "@/components/workspace/NotebookUpload";
 import { ProblemActions } from "@/components/workspace/ProblemActions";
@@ -601,6 +602,7 @@ export function Workspace({
               Playground
             </Button>
           )}
+          <HintButton problemId={problem.id} canGenerate={canRun} />
           <span data-tour="solution">
             <SolutionButton
               problemId={problem.id}

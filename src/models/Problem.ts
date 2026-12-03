@@ -36,6 +36,18 @@ const problemSchema = new Schema(
     // How solutions to it are called and checked: signature, fixed test cases, expected answers (Harness in
     // src/lib/harness/types.ts, built by src/lib/harness/build.ts). Cleared when the statement or link changes.
     harness: { type: Schema.Types.Mixed, required: false },
+    // The "Hint" guide (src/app/api/problems/[id]/hint): ways to think about the problem and the techniques that
+    // fit, as markdown, written once on request. Follow-up questions about it aren't stored. Cleared with the harness.
+    hint: {
+      type: new Schema(
+        {
+          content: { type: String, required: true, maxlength: 20_000 },
+          createdAt: { type: Date, required: true },
+        },
+        { _id: false },
+      ),
+      required: false,
+    },
     tags: { type: [{ type: String, enum: TAGS }], default: [] },
     tagsSource: { type: String, enum: ["user", "auto", "none"], default: "none", required: true },
     // Snapshot of the user's preferred language when the problem was created.
