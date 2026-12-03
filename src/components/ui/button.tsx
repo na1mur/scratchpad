@@ -22,6 +22,9 @@ const buttonVariants = cva(
           "bg-pen-red text-white hover:bg-pen-red/85 focus-visible:border-pen-red focus-visible:ring-pen-red/50 dark:text-paper",
         ink:
           "bg-pen-blue text-white hover:bg-pen-blue/85 focus-visible:border-pen-blue focus-visible:ring-pen-blue/50 dark:text-paper",
+        // Highlighter yellow; the dark text stays dark in both themes, since the yellow is light in both.
+        marker:
+          "bg-marker text-brand-foreground hover:bg-marker/85 focus-visible:border-marker focus-visible:ring-marker/50",
         soft:
           "border-pen-blue/25 bg-pen-blue/10 text-pen-blue hover:bg-pen-blue/20 focus-visible:border-pen-blue/50 focus-visible:ring-pen-blue/30 aria-expanded:bg-pen-blue/20",
         link: "text-primary underline-offset-4 hover:underline",

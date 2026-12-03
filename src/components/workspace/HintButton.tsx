@@ -122,8 +122,8 @@ export function HintButton({ problemId, canGenerate }: { problemId: string; canG
   return (
     <>
       <Button
-        variant="outline"
-        className="border-brand/50 bg-brand-soft text-brand-strong shadow-sm hover:bg-brand-soft/70 hover:text-brand-strong dark:border-brand/40 dark:bg-brand-soft"
+        variant="marker"
+        className="shadow-sm ring-3 ring-marker/40 hover:ring-marker/60"
         onClick={() => onOpenChange(true)}
         title="How to think about this problem, ways to approach it, and the techniques worth learning first"
       >
