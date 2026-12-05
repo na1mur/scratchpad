@@ -162,13 +162,18 @@ function execute(program: string, wrapped: string, entry: { check: string; name:
     };
     const timer = setTimeout(() => finish(failed("timeout", "Stopped: the program never finished")), HARD_TIMEOUT_MS);
     worker.on("message", (result: SandboxResult) => finish(result));
-    const crashed = () =>
-      finish(failed("runtime_error", "The program crashed the interpreter, most likely through unbounded recursion"));
+    const crashed = (detail?: string) =>
+      finish(
+        failed(
+          "runtime_error",
+          `The program crashed the interpreter, most likely through unbounded recursion${detail ? ` (${detail})` : ""}`,
+        ),
+      );
     worker.on("error", (e) => {
       console.error("[sandbox] worker crashed:", e.message);
-      crashed();
+      crashed(e.message);
     });
-    worker.on("exit", crashed);
+    worker.on("exit", (code) => crashed(`exit code ${code}`));
   });
 }
 

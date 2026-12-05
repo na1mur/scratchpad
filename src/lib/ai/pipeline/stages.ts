@@ -301,10 +301,24 @@ async function translate(ctx: Ctx, cases: PipelineCase[], feedback: string, guid
     }`,
     maxOutputTokens: 12_000,
     check: (t) => {
+      const wrongLanguage = codeLinesLanguageIssue(ctx.learner.language, t.codeLines);
+      if (wrongLanguage) return { ok: false, issues: wrongLanguage };
       const { program, issues } = prepareProgram(t);
       return program ? { ok: true, value: program } : { ok: false, issues: issues.join("\n") };
     },
   });
+}
+
+/** Catches codeLines copied from the JavaScript program for a Python learner (lines no Python code has). */
+export function codeLinesLanguageIssue(language: string, codeLines: string[]): string | null {
+  if (language !== "python") return null;
+  const js = codeLines.filter((l) => /^\s*(let|const|var|function)\s|^\s*}\s*$|\/\/@\d/.test(l));
+  return js.length
+    ? `- codeLines must be the learner's own Python code, completed, not the JavaScript program. JavaScript lines found: ${js
+        .slice(0, 3)
+        .map((l) => `"${l.trim()}"`)
+        .join(", ")}`
+    : null;
 }
 
 /** The function the learner's completed code should define, when the problem's harness knows it. */
